@@ -1,0 +1,94 @@
+/* ==========================================================================
+   Mã nguồn cơ sở (Giao diện Mobile mặc định - Xếp chồng dọc)
+   ========================================================================== */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f5f7fa;
+    color: #333;
+    line-height: 1.6;
+    padding: 20px;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+header h1 {
+    color: #2c3e50;
+    margin-bottom: 10px;
+}
+
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    text-align: center; /* Hỗ trợ căn giữa các thẻ inline-block bên trong */
+}
+
+/* Các thẻ div mặc định trên Mobile chiếm 100% chiều rộng */
+div.responsive-div {
+    width: 100%;
+    background-color: #ffffff;
+    margin-bottom: 20px;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    display: block;
+    text-align: left;
+}
+
+div.responsive-div img {
+    width: 100%;
+    height: auto;
+    border-radius: 4px;
+    margin-bottom: 15px;
+    display: block;
+    object-fit: cover;
+}
+
+div.responsive-div h2 {
+    font-size: 1.4rem;
+    margin-bottom: 10px;
+    color: #34495e;
+}
+
+/* ==========================================================================
+   Query #1: Tablet View (Kích hoạt từ kích thước 772px trở lên)
+   ========================================================================== */
+@media (min-width: 772px) {
+    div.responsive-div {
+        /* Thay đổi độ rộng thành 45% chiều rộng viewport (45vw) theo đúng yêu cầu bài tập */
+        width: 45vw;
+        
+        /* Thay đổi thuộc tính display để các div có thể nằm ngang nhau */
+        display: inline-block;
+        vertical-align: top;
+        
+        /* Thêm khoảng cách (margin) để các khối không dính chặt vào nhau */
+        margin: 15px;
+    }
+
+    div.responsive-div img {
+        /* Giới hạn chiều cao hình ảnh không quá 30% chiều cao viewport (30vh) */
+        max-height: 30vh;
+        object-fit: cover;
+    }
+}
+
+/* ==========================================================================
+   Query #2: Large Screen View (Kích hoạt từ kích thước 998px trở lên)
+   ========================================================================== */
+@media (min-width: 998px) {
+    div.responsive-div {
+        /* Thay đổi độ rộng thành 30% chiều rộng viewport (30vw) để hiển thị cấu trúc 3 cột */
+        width: 30vw;
+    }
+    /* Không cần thêm bất kỳ thay đổi nào khác theo đúng yêu cầu b của Query #2 */
+}
